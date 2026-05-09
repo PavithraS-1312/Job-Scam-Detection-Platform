@@ -1,0 +1,391 @@
+body{
+font-family:Arial;
+margin:0;
+background:#020617;
+color:white;
+}
+
+.navbar{
+display:flex;
+align-items:center; 
+justify-content:space-between;
+padding:10px 20px;
+background:#0f172a;
+height: 60px;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+}
+
+.logo{
+color:#facc15;
+margin: 0;
+}
+
+nav a{
+margin-left:20px;
+color:white;
+text-decoration:none;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero span{
+color:#facc15;
+}
+
+.tag{
+background:#1e293b;
+padding:8px 12px;
+border-radius:20px;
+display:inline-block;
+}
+
+.buttons{
+margin-top:30px;
+}
+
+.btnPrimary{
+background:#facc15;
+color:black;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.btnPrimary:hover{
+	background-color: rgb(221, 177, 4);
+}
+
+.btnSecondary{
+background:#1e293b;
+padding:12px 20px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+}
+
+.btnSecondary:hover{
+	background-color: rgb(55, 75, 108);
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:80px;
+margin:50px;
+}
+
+.red{
+color:#ef4444;
+}
+
+.green{
+color:#22c55e;
+}
+
+.reportForm {
+width: 400px;
+margin: auto;
+text-align: center;
+}
+
+.reportForm form{
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.reportForm input,
+.reportForm textarea{
+padding: 10px;
+border-radius: 5px;
+border: none;
+}
+
+.reportForm button{
+padding: 10px;
+background: #f4b400;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+.jobCard{
+background:#0f172a;
+color:white;
+width:400px;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scamPost{
+    border:3px solid #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+
+.scamPost:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.6); /* red glow */
+}
+
+.legitPost{
+    border:3px solid #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
+}
+
+.legitPost:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.6); /* green glow */
+}
+
+.legitBtn{
+background:#22c55e;
+color:white;
+padding:8px 12px;
+border:none;
+border-radius:5px;
+}
+
+.scamBtn{
+background:#ef4444;
+color:white;
+padding:8px 12px;
+border:none;
+border-radius:5px;
+}
+
+.scam{
+border:3px solid #dc2626;
+}
+
+.legitPost{
+border:3px solid #22c55e;
+}
+
+.flags{
+background:#7f1d1d;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+}
+
+.votes button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.votes button:hover{ 
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.legitBtn{
+background:#16a34a;
+color:white;
+}
+
+.legitBtn:hover{
+	background-color: rgb(18, 131, 61);
+}
+.scamBtn{
+background:#dc2626;
+color:white;
+}
+
+.scamBtn:hover{
+	background-color: rgb(200, 32, 32);
+}
+.commentSection{
+margin-top:10px;
+}
+
+.commentSection input{
+padding:8px;
+width:70%;
+}
+
+.commentSection button{
+padding:8px;
+}
+
+
+.flags{
+background:#7f1d1d;
+padding:10px;
+margin:10px 0;
+}
+
+.votes button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:6px;
+}
+
+.legit{
+background:#16a34a;
+color:white;
+}
+
+.scamBtn{
+background:#dc2626;
+color:white;
+}
+.loginBox{
+width:350px;
+margin:100px auto;
+background:#1e1e2f;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.loginBox input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+}
+
+.loginBox button{
+padding:10px 20px;
+background:#f4b400;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.leftControls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rightControls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+/* inputs */
+.leftControls input {
+    padding: 6px;
+}
+
+.leftControls select {
+    padding: 6px;
+}
+
+/* logout button */
+.logoutBtn {
+    padding: 5px 10px;
+    background-color: #ffffff;
+    border: none;
+    color: black;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.logoutBtn:hover{
+	background-color: red;
+	color: white;
+}
+
+#userSection span{
+    margin-left: 20px;
+    color: #facc15;
+    font-weight: bold;
+}
+
+#userSection button{
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+}
+
+#userSection button:hover{
+    background: red;
+    color: white;
+}
+
+.profileContainer{
+    max-width: 700px;
+    margin: 50px auto;   /* 🔥 centers horizontally */
+    padding: 20px;
+    text-align: center;
+}
+
+.profileTitle{
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.profileSection{
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 20px;
+}
+
+.profileSection h3{
+    margin-bottom: 20px;
+    color: #facc15;
+}
+
+/* cards */
+.profileCard{
+    background: #0f172a;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin: 10px auto;
+    width: 100%;
+    max-width: 500px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profileCard:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+
+/* text styling */
+.profileCard p{
+    margin: 0;
+}
+
+/* vote colors */
+.scamText{
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.legitText{
+    color: #22c55e;
+    font-weight: bold;
+}

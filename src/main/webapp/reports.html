@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Listings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<h2 class="logo">JobWatch</h2>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="reports.html">Browse Listings</a>
+    <a href="report.html">Report Job</a>
+	<a href="profile.html">Profile</a>
+	
+    <span id="userSection" style="margin-left:20px;"></span>
+</nav>
+</header>
+
+<div style="margin: 20px;">
+
+
+</div>
+
+<!-- EMPTY container (JS will fill this) -->
+<div class="topBar">
+
+    <div class="leftControls">
+        <input type="text" id="searchInput" placeholder="Search jobs...">
+
+        <select id="filterSelect">
+            <option value="all">All</option>
+            <option value="legit">Legit</option>
+            <option value="scam">Scam</option>
+        </select>
+    </div>
+
+</div>
+<section id="reportList" class="listings"></section>
+
+<script src="script.js"></script>
+<script>
+fetch("getUser")
+.then(res => res.text())
+.then(user => {
+
+    let userSection = document.getElementById("userSection");
+
+    if (!userSection) return;
+
+    if (user === "null") {
+        userSection.innerHTML = `
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        `;
+    } 
+    else {
+        userSection.innerHTML = `
+            <span>Welcome, ${user}</span>
+            <button onclick="logout()" style="margin-left:10px;">Logout</button>
+        `;
+    }
+});
+
+function logout(){
+    fetch("logout")
+    .then(() => {
+        window.location.href = "login.html";
+    });
+}
+</script>
+</body>
+</html>

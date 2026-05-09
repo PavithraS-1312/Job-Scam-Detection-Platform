@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>JobWatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<h2 class="logo">JobWatch</h2>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="reports.html">Browse Listings</a>
+    <a href="report.html">Report Job</a>
+	<a href="profile.html">Profile</a>
+    <span id="userSection" style="margin-left:20px;"></span>
+</nav>
+</header>
+
+<section class="hero">
+
+<p class="tag">Community-Powered Protection</p>
+
+<h1>Spot Fake <span>Jobs and Internships</span></h1>
+
+<p>
+Real people vote on real postings. Submit suspicious job offers,
+review community verdicts and protect yourself from scams.
+</p>
+
+<div class="buttons">
+<a href="report.html" class="btnPrimary">Report a Suspicious Job</a>
+<a href="reports.html" class="btnSecondary">Browse Listings</a>
+</div>
+
+</section>
+
+<section class="stats">
+
+<div>
+<h2 id="totalReports">0</h2>
+<p>Posts Reported</p>
+</div>
+
+<div>
+<h2 id="scamCount" class="red">0</h2>
+<p>Scams Detected</p>
+</div>
+
+<div>
+<h2 id="legitCount" class="green">0</h2>
+<p>Verified Legit</p>
+</div>
+
+</section>
+<script>
+fetch("getReports")
+.then(res => res.json())
+.then(reports => {
+
+    let total = reports.length;
+    let scam = 0;
+    let legit = 0;
+
+    reports.forEach(r => {
+        if (r.scamVotes > r.legitVotes) scam++;
+        else legit++;
+    });
+
+    document.getElementById("totalReports").textContent = total;
+    document.getElementById("scamCount").textContent = scam;
+    document.getElementById("legitCount").textContent = legit;
+});
+</script>
+<script>
+fetch("getUser")
+.then(res => res.text())
+.then(user => {
+
+    let userSection = document.getElementById("userSection");
+
+    if (!userSection) return;
+
+    if (user === "null") {
+        userSection.innerHTML = `
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        `;
+    } 
+    else {
+        userSection.innerHTML = `
+            <span>Welcome, ${user}</span>
+            <button onclick="logout()" style="margin-left:10px;">Logout</button>
+        `;
+    }
+});
+
+function logout(){
+    fetch("logout")
+    .then(() => {
+        window.location.href = "login.html";
+    });
+}
+</script>
+</body>
+</html>

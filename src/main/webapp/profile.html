@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2 style="text-align:center;">My Profile</h2>
+
+<div id="profileContent"></div>
+
+<script>
+fetch("profile")
+.then(res => res.json())
+.then(data => {
+
+	let html = `
+		<div class="profileContainer">
+
+		    <h2 class="profileTitle">My Profile</h2>
+
+		    <div class="profileSection">
+		        <h3>My Reports</h3>
+		`;
+
+		data.reports.forEach(r => {
+		    html += `
+		        <div class="profileCard">
+		            <p><b>${r.company}</b></p>
+		            <p>${r.job}</p>
+		        </div>
+		    `;
+		});
+
+		html += `
+		    </div>
+
+		    <div class="profileSection">
+		        <h3>My Votes</h3>
+		`;
+
+		data.votes.forEach(v => {
+		    html += `
+		        <div class="profileCard">
+		            <p>Report #${v.reportId.slice(-5)}</p>
+		            <p class="${v.voteType === 'scam' ? 'scamText' : 'legitText'}">
+		                ${v.voteType.toUpperCase()}
+		            </p>
+		        </div>
+		    `;
+		});
+
+		html += `</div>`;
+
+		document.getElementById("profileContent").innerHTML = html;
+});
+</script>
+
+</body>
+</html>

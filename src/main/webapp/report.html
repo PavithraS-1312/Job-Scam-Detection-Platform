@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Report Job</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<h2 class="logo">JobWatch</h2>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="reports.html">Browse Listings</a>
+    <a href="report.html">Report Job</a>
+    <a href="profile.html">Profile</a>
+
+    <span id="userSection" style="margin-left:20px;"></span>
+</nav>
+</header>
+
+<div class="reportForm">
+
+<h2>Report Suspicious Job</h2>
+<p id="errorMsg" style="color:red;"></p>
+<form action="addReport" method="post">
+
+<input type="text" name="companyName" placeholder="Company Name" required>
+
+<input type="text" name="jobTitle" placeholder="Job Title" required>
+
+<textarea name="description" placeholder="Describe the issue"></textarea>
+
+<input type="text" name="location" placeholder="Location">
+
+<input type="email" name="contactEmail" placeholder="Contact Email">
+
+<button type="submit">Submit Report</button>
+
+</form>
+
+</div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const error = params.get("error");
+
+if (error) {
+    document.getElementById("errorMsg").textContent = error;
+}
+</script>
+<script>
+fetch("getUser")
+.then(res => res.text())
+.then(user => {
+
+    let userSection = document.getElementById("userSection");
+
+    if (!userSection) return;
+
+    if (user === "null") {
+        userSection.innerHTML = `
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        `;
+    } 
+    else {
+        userSection.innerHTML = `
+            <span>Welcome, ${user}</span>
+            <button onclick="logout()" style="margin-left:10px;">Logout</button>
+        `;
+    }
+});
+
+function logout(){
+    fetch("logout")
+    .then(() => {
+        window.location.href = "login.html";
+    });
+}
+</script>
+</body>
+</html>
